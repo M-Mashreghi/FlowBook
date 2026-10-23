@@ -16,7 +16,7 @@ state `verified`, `local-only`, or `blocked`.
 
 - [x] **Task 1.1** — Python Package Scaffold & Development Tooling — Commit: `self` — GitHub: `local-only`
 - [x] **Task 1.2** — GitHub Remote & Per-Task Workflow Baseline — Commit: `self` — GitHub: `local-only`
-- [ ] **Task 1.3** — Typed YAML Configuration Loader — Commit: `—` — GitHub: `—`
+- [x] **Task 1.3** — Typed YAML Configuration Loader — Commit: `self` — GitHub: `local-only`
 - [ ] **Task 1.4** — Dataset Manifest & License Metadata Model — Commit: `—` — GitHub: `—`
 - [ ] **Task 1.5** — MarketKey, TypedTimestamp & TimestampBundle Domain Models — Commit: `—` — GitHub: `—`
 - [ ] **Task 1.6** — L2Snapshot Domain Model & Invariants — Commit: `—` — GitHub: `—`

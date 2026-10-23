@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "command": "python -m pytest tests/unit/test_config_loader.py",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "........................                                                 [100%]\n24 passed in 0.75s\n"
+    },
+    {
+      "command": "python scripts/quality_gate.py --mode repo --strict-tools",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\n== project structure ==\n$ /home/claude/venv/bin/python scripts/validate_project.py\nFlowBook validation passed: 104 tasks, acyclic graph, tracks valid, dependency view/ledger/progress synchronized, Claude workflow valid.\n[PASS] project structure\n\n== compile ==\n$ /home/claude/venv/bin/python -m compileall -q src scripts\n[PASS] compile\n\n== ruff lint ==\n$ /home/claude/venv/bin/python -m ruff check .\nAll checks passed!\n[PASS] ruff lint\n\n== ruff format ==\n$ /home/claude/venv/bin/python -m ruff format --check .\n92 files already formatted\n[PASS] ruff format\n\n== mypy ==\n$ /home/claude/venv/bin/python -m mypy src scripts\nSuccess: no issues found in 15 source files\n[PASS] mypy\n\n== pytest ==\n$ /home/claude/venv/bin/python -m pytest\n........................................                                 [100%]\n40 passed in 2.79s\n[PASS] pytest\n[PASS] git diff --check\n"
+    }
+  ],
+  "commit": "self",
+  "known_limitations": [
+    "Schemas mirror the current v1 YAML files; field semantics (fee formulas, fill models) are owned by later tasks",
+    "Not pushed to GitHub; local commit only until the owner pushes"
+  ],
+  "outputs": [
+    "src/flowbook/config/models.py",
+    "src/flowbook/config/loader.py",
+    "src/flowbook/config/__init__.py",
+    "tests/unit/test_config_loader.py",
+    "docs/CONFIG_CONTRACT.md",
+    "pyproject.toml"
+  ],
+  "recorded_at": "2026-10-23T10:11:23.281634+00:00",
+  "reviews": [
+    "test-strategist (inline): every repo config validates; tests for unknown field, duplicate key, causal_only=false, validation_only=false, missing fee params, missing/wrong-kind/escaping references, cwd independence, primary horizon cross-check, malformed YAML"
+  ],
+  "schema_version": 2,
+  "task_id": "1.3",
+  "title": "Typed YAML Configuration Loader",
+  "track": "Core MVP"
+}
