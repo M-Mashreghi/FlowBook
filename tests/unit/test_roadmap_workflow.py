@@ -11,11 +11,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from roadmap_lib import (  # noqa: E402
     DEPENDENCY_FILE,
+    dependency_closure,
     dependency_cycle,
     generated_dependency_markdown,
     generated_progress_summary,
     parse_tasks,
-    dependency_closure,
 )
 
 
@@ -40,9 +40,14 @@ def test_progress_summary_recomputes_completed_count() -> None:
         "**Status:** `[x] Completed",
         1,
     )
+    # Relative to the live ledger, so the test keeps working as tasks complete.
+    before = parse_tasks(source)
+    phase1_done = sum(t.completed for t in before.values() if t.task_id.startswith("1."))
+    total_done = sum(t.completed for t in before.values())
     summary = generated_progress_summary(parse_tasks(changed))
-    assert "| 1 — Foundation, Data Contracts & Research Protocol | 13 | 1 |" in summary
-    assert "| **Total** | **104** | **1** |" in summary
+    phase1_row = f"| 1 — Foundation, Data Contracts & Research Protocol | 13 | {phase1_done + 1} |"
+    assert phase1_row in summary
+    assert f"| **Total** | **104** | **{total_done + 1}** |" in summary
 
 
 def test_task_context_hard_fails_on_unmet_dependency() -> None:

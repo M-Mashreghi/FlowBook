@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Synchronize one task status and regenerate FlowBook progress metadata."""
+
 from __future__ import annotations
 
 import argparse
@@ -19,7 +20,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("task_id")
     parser.add_argument("state", choices=STATUS_TEXT)
-    parser.add_argument("--github", choices=["verified", "local-only", "blocked", "—"], default=None)
+    parser.add_argument(
+        "--github", choices=["verified", "local-only", "blocked", "—"], default=None
+    )
     args = parser.parse_args()
 
     marker, label = STATUS_TEXT[args.state]

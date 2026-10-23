@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Print a compact, task-specific context bundle for Claude Code."""
+
 from __future__ import annotations
 
 import argparse
 import re
 import subprocess
-from pathlib import Path
 
 from roadmap_lib import ROOT, parse_tasks, unmet_dependencies
 

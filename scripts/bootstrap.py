@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Cross-platform FlowBook bootstrap for a clean ZIP/clone."""
+
 from __future__ import annotations
 
 import argparse
@@ -18,8 +19,16 @@ def run(cmd: list[str], *, env: dict[str, str] | None = None) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-git-init", action="store_true", help="do not initialize a local Git repo when running from a ZIP")
-    ap.add_argument("--skip-install", action="store_true", help="only validate/init; do not create venv or install dependencies")
+    ap.add_argument(
+        "--no-git-init",
+        action="store_true",
+        help="do not initialize a local Git repo when running from a ZIP",
+    )
+    ap.add_argument(
+        "--skip-install",
+        action="store_true",
+        help="only validate/init; do not create venv or install dependencies",
+    )
     args = ap.parse_args()
 
     if not (ROOT / ".git").exists() and not args.no_git_init:
@@ -36,7 +45,7 @@ def main() -> int:
         py = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         run([str(py), "-m", "pip", "install", "--upgrade", "pip"])
         run([str(py), "-m", "pip", "install", "-e", ".[dev]"])
-        run([str(py), "-m", "flowbook.cli"])
+        run([str(py), "-m", "flowbook.cli", "version"])
         run([str(py), "scripts/validate_project.py"])
         run([str(py), "scripts/quality_gate.py", "--mode", "repo", "--strict-tools"])
     else:

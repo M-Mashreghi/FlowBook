@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Format Python files after Claude Edit/Write when Ruff is available."""
+
 from __future__ import annotations
 
 import importlib.util
@@ -14,7 +15,9 @@ try:
 except Exception:
     sys.exit(0)
 
-file_path = payload.get("tool_input", {}).get("file_path") or payload.get("tool_input", {}).get("path")
+file_path = payload.get("tool_input", {}).get("file_path") or payload.get("tool_input", {}).get(
+    "path"
+)
 if not file_path or not str(file_path).endswith(".py"):
     sys.exit(0)
 if importlib.util.find_spec("ruff") is None:

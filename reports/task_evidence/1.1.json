@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "command": "flowbook version",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "0.1.0\n"
+    },
+    {
+      "command": "python -m pytest tests/unit/test_cli.py tests/unit/test_smoke.py",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "...                                                                      [100%]\n3 passed in 0.11s\n"
+    },
+    {
+      "command": "python scripts/quality_gate.py --mode repo --strict-tools",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\n== project structure ==\n$ /home/claude/venv/bin/python scripts/validate_project.py\nFlowBook validation passed: 104 tasks, acyclic graph, tracks valid, dependency view/ledger/progress synchronized, Claude workflow valid.\n[PASS] project structure\n\n== compile ==\n$ /home/claude/venv/bin/python -m compileall -q src scripts\n[PASS] compile\n\n== ruff lint ==\n$ /home/claude/venv/bin/python -m ruff check .\nAll checks passed!\n[PASS] ruff lint\n\n== ruff format ==\n$ /home/claude/venv/bin/python -m ruff format --check .\n85 files already formatted\n[PASS] ruff format\n\n== mypy ==\n$ /home/claude/venv/bin/python -m mypy src scripts\nSuccess: no issues found in 11 source files\n[PASS] mypy\n\n== pytest ==\n$ /home/claude/venv/bin/python -m pytest\n.........                                                                [100%]\n9 passed in 0.26s\n[PASS] pytest\n[PASS] git diff --check\n"
+    }
+  ],
+  "commit": "self",
+  "known_limitations": [
+    "Verified on Python 3.11 in a Linux environment; not run on the Windows machine itself",
+    "Not pushed to GitHub; local commit only until the owner pushes"
+  ],
+  "outputs": [
+    "pyproject.toml",
+    "src/flowbook/cli.py",
+    "tests/unit/test_cli.py",
+    "tests/unit/test_roadmap_workflow.py",
+    "scripts/bootstrap.py",
+    ".github/workflows/ci.yml"
+  ],
+  "recorded_at": "2026-10-23T10:07:23.678808+00:00",
+  "reviews": [
+    "test-strategist (inline): CLI tests cover the version subcommand and a mistyped subcommand; no research logic touched"
+  ],
+  "schema_version": 2,
+  "task_id": "1.1",
+  "title": "Python Package Scaffold & Development Tooling",
+  "track": "Core MVP"
+}

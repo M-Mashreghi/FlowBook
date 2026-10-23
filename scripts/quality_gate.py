@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Deterministic project checks used by Claude Code and CI."""
+
 from __future__ import annotations
 
 import argparse
@@ -44,7 +45,15 @@ def main() -> int:
         ("ruff format", [sys.executable, "-m", "ruff", "format", "--check", "."], "ruff"),
         ("mypy", [sys.executable, "-m", "mypy", "src", "scripts"], "mypy"),
     ]
-    checks.append(("pytest", [sys.executable, "-m", "pytest"] if args.mode == "repo" else [sys.executable, "-m", "pytest", "-q"], None))
+    checks.append(
+        (
+            "pytest",
+            [sys.executable, "-m", "pytest"]
+            if args.mode == "repo"
+            else [sys.executable, "-m", "pytest", "-q"],
+            None,
+        )
+    )
 
     ok = True
     for label, cmd, module in checks:

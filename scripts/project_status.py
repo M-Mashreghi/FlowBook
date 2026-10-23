@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Show roadmap progress and dependency-ready FlowBook tasks by track."""
+
 from __future__ import annotations
 
 import argparse
@@ -21,7 +22,9 @@ def run(*cmd: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--track", choices=["core", "validation", "scale-up", "optional", "all"], default="core")
+    parser.add_argument(
+        "--track", choices=["core", "validation", "scale-up", "optional", "all"], default="core"
+    )
     parser.add_argument("--all-ready", action="store_true")
     args = parser.parse_args()
 

@@ -2,9 +2,7 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 import tomllib
-from pathlib import Path
 
 from roadmap_lib import (
     ALLOWED_TRACKS,
@@ -58,8 +56,8 @@ missing = [path for path in REQUIRED if not (ROOT / path).exists()]
 if missing:
     fail(f"Missing required files: {missing}")
 
-with open(ROOT / "pyproject.toml", "rb") as handle:
-    tomllib.load(handle)
+with open(ROOT / "pyproject.toml", "rb") as pyproject_handle:
+    tomllib.load(pyproject_handle)
 
 with open(ROOT / ".claude/settings.json", encoding="utf-8") as handle:
     settings = json.load(handle)
@@ -97,8 +95,7 @@ for task in tasks.values():
     for dep in task.dependencies:
         if tasks[dep].track != "Core MVP":
             fail(
-                f"Core MVP task {task.task_id} depends on non-core task {dep} "
-                f"({tasks[dep].track})"
+                f"Core MVP task {task.task_id} depends on non-core task {dep} ({tasks[dep].track})"
             )
 
 # Generated dependency view must be exact.
@@ -122,7 +119,10 @@ ledger_rows = re.findall(
 )
 if len(ledger_rows) != len(tasks):
     fail("Task ledger row count does not match roadmap")
-ledger_by_id = {task_id: (status, title, commit, github) for status, task_id, title, commit, github in ledger_rows}
+ledger_by_id = {
+    task_id: (status, title, commit, github)
+    for status, task_id, title, commit, github in ledger_rows
+}
 if set(ledger_by_id) != set(tasks):
     fail("Task ledger IDs do not match roadmap")
 
@@ -138,7 +138,9 @@ for task_id, task in tasks.items():
         if commit != "self" or github not in {"verified", "local-only"}:
             fail(f"Completed task {task_id} needs Commit:self and concrete GitHub state")
         if not evidence.exists():
-            fail(f"Completed task {task_id} is missing evidence manifest: {evidence.relative_to(ROOT)}")
+            fail(
+                f"Completed task {task_id} is missing evidence manifest: {evidence.relative_to(ROOT)}"
+            )
     elif task.blocked:
         if commit != "self" or github != "blocked":
             fail(f"Blocked task {task_id} needs Commit:self and GitHub:blocked")
@@ -188,7 +190,9 @@ for agent in (ROOT / ".claude/agents").glob("*.md"):
         fail(f"Reviewer/explorer agent is not hard read-only plan mode: {agent.relative_to(ROOT)}")
 
 pre_hooks = settings.get("hooks", {}).get("PreToolUse", [])
-if not any("Bash" in item.get("matcher", "") and "protect_paths.py" in str(item) for item in pre_hooks):
+if not any(
+    "Bash" in item.get("matcher", "") and "protect_paths.py" in str(item) for item in pre_hooks
+):
     fail("Claude settings must run protected-path guard for Bash as well as Edit/Write")
 
 # ---- Secret/raw-data hygiene ------------------------------------------------
@@ -197,7 +201,9 @@ if (ROOT / ".env").exists():
 for protected_dir in [ROOT / "data/raw", ROOT / "data/snapshots"]:
     for path in protected_dir.rglob("*"):
         if path.is_file() and path.name != ".gitkeep":
-            fail(f"Protected raw/snapshot data present in repository tree: {path.relative_to(ROOT)}")
+            fail(
+                f"Protected raw/snapshot data present in repository tree: {path.relative_to(ROOT)}"
+            )
 
 print(
     f"FlowBook validation passed: {len(tasks)} tasks, acyclic graph, tracks valid, "

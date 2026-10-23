@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Emit tiny state after Claude Code context compaction."""
+
 from __future__ import annotations
 
 import subprocess

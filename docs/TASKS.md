@@ -14,7 +14,7 @@ state `verified`, `local-only`, or `blocked`.
 
 ## Phase 1 — Foundation, Data Contracts & Research Protocol
 
-- [ ] **Task 1.1** — Python Package Scaffold & Development Tooling — Commit: `—` — GitHub: `—`
+- [x] **Task 1.1** — Python Package Scaffold & Development Tooling — Commit: `self` — GitHub: `local-only`
 - [ ] **Task 1.2** — GitHub Remote & Per-Task Workflow Baseline — Commit: `—` — GitHub: `—`
 - [ ] **Task 1.3** — Typed YAML Configuration Loader — Commit: `—` — GitHub: `—`
 - [ ] **Task 1.4** — Dataset Manifest & License Metadata Model — Commit: `—` — GitHub: `—`

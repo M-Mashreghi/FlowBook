@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Block Claude mutations to secrets and protected raw/snapshot data paths."""
+
 from __future__ import annotations
 
 import json
@@ -55,9 +56,18 @@ if tool_name == "Bash":
     # Allow harmless reads/listing, but block common shell mutation patterns when a
     # protected path is mentioned. This complements (not replaces) Claude's own
     # permission controls.
-    mentions_protected = any(token in normalized for token in [
-        ".env", "data/raw", "data/snapshots", "credentials.json", "secrets.json", "id_rsa", "id_ed25519"
-    ])
+    mentions_protected = any(
+        token in normalized
+        for token in [
+            ".env",
+            "data/raw",
+            "data/snapshots",
+            "credentials.json",
+            "secrets.json",
+            "id_rsa",
+            "id_ed25519",
+        ]
+    )
     mutation_pattern = re.compile(
         r"(^|[;&|]\s*)(rm|mv|cp|install|truncate|touch)\b|"
         r"\btee\b|\bsed\s+-i\b|\bperl\s+-i\b|"
