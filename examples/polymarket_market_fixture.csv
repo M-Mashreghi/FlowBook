@@ -1,0 +1,2 @@
+market_id,start_time,end_time,outcome_a,outcome_b,resolution
+PM1,2026-01-01T12:00:00Z,2026-01-01T12:05:00Z,UP,DOWN,UP

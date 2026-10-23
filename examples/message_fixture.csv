@@ -1,0 +1,4 @@
+market_id,sequence_no,ts,message_type,order_id,side,price,size
+M1,1,2026-01-01T12:00:00.000Z,add,O1,bid,99.0,10
+M1,2,2026-01-01T12:00:00.010Z,add,O2,ask,101.0,12
+M1,3,2026-01-01T12:00:00.020Z,cancel,O1,bid,99.0,2

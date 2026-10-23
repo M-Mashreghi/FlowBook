@@ -1,0 +1,3 @@
+market_id,sequence_no,ts,trade_id,price,size,aggressor_side
+M1,4,2026-01-01T12:00:00.030Z,T1,101.0,3,buy
+M1,5,2026-01-01T12:00:00.040Z,T2,99.0,2,sell

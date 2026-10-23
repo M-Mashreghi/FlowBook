@@ -1,0 +1,11 @@
+
+name: lob_prediction
+
+feature_config: configs/features/microstructure_v1.yaml
+label_config: configs/labels/short_horizon_v1.yaml
+model_config: configs/models/baselines_v1.yaml
+
+split:
+  type: chronological
+  group_by: session
+  purge_overlap: true

@@ -1,0 +1,20 @@
+
+label_set: short_horizon_v1
+
+anchor_price: mid
+
+classification:
+  classes: [down, flat, up]
+  horizons:
+    clock:
+      - 1s
+      - 5s
+  threshold:
+    type: tick_scaled
+    ticks: 1
+
+regression:
+  enabled: true
+  target: future_mid_return
+
+emit_overlap_intervals: true

@@ -1,0 +1,30 @@
+
+feature_set: microstructure_v1
+
+levels: [1, 5, 10]
+
+features:
+  - mid
+  - spread
+  - relative_spread
+  - microprice
+  - microprice_displacement
+  - depth
+  - depth_imbalance
+  - queue_imbalance
+  - order_flow_imbalance
+  - book_slope
+  - trade_imbalance
+  - trade_intensity
+  - quote_update_intensity
+  - realized_volatility
+  - time_since_last_trade
+  - time_since_quote_change
+
+rolling_windows:
+  clock:
+    - 1s
+    - 5s
+    - 30s
+
+causal_only: true

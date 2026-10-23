@@ -1,0 +1,15 @@
+
+dataset_id: lobster_official_sample
+provider: lobster
+url: https://data.lobsterdata.com/info/DataSamples.php
+mode: official_sample
+
+symbols:
+  - AAPL
+  - MSFT
+
+depth: 10
+
+files:
+  orderbook: required
+  message: required

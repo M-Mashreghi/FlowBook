@@ -1,0 +1,24 @@
+
+model_set: baselines_v1
+
+models:
+  - microprice_sign
+  - imbalance_threshold
+  - ofi_threshold
+  - logistic_regression
+
+optional_models:
+  - lightgbm
+  - xgboost
+  - temporal_cnn
+  - lstm
+  - compact_transformer
+
+selection:
+  validation_only: true
+
+calibration:
+  enabled: true
+  methods:
+    - logistic
+    - isotonic

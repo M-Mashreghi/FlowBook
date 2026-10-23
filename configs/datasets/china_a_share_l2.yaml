@@ -1,0 +1,19 @@
+
+dataset_id: china_a_share_l2
+provider: huggingface
+url: https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data
+mode: research_noncommercial
+license_note: access controlled; verify current repository LICENSE and market-data rights
+
+streams:
+  quotes: separate
+  orders: separate
+  trades: separate
+
+guards:
+  do_not_concatenate_stream_schemas: true
+  shenzhen_trade_stream_may_include_cancellations: true
+
+default_subset:
+  max_days: 5
+  max_symbols: 10

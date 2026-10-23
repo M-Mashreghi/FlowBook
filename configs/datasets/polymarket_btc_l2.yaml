@@ -1,0 +1,15 @@
+
+dataset_id: polymarket_btc_5m_l2
+provider: huggingface
+url: https://huggingface.co/datasets/mileswangs/polymarket-btc-updown-5m-orderbook-tick-data
+mode: research
+license_note: verify current dataset card at download time
+
+schema:
+  type: polymarket_l2
+  preserve_market_lifecycle: true
+  preserve_token_outcome_id: true
+
+guards:
+  resolution_fields_feature_blacklist: true
+  post_resolution_rows_not_live_features: true

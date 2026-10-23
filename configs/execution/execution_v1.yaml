@@ -1,0 +1,52 @@
+execution_config: execution_v1
+
+parent_order:
+  notional_mode: fraction_of_visible_depth
+  max_fraction: 0.05
+
+latency:
+  model_ms: 1
+  decision_ms: 1
+  network_ms: 5
+
+# Fee configuration is venue/category aware. Values here are research-config
+# parameters, not a claim that one schedule applies historically to all markets.
+fees:
+  default_model: maker_taker_bps
+  schedules:
+    - fee_schedule_id: generic_bps_v1
+      venue: generic
+      category: any
+      effective_from: null
+      effective_to: null
+      formula: maker_taker_bps
+      maker_bps: 0
+      taker_bps: 5
+
+    - fee_schedule_id: polymarket_probability_curve_v1
+      venue: polymarket
+      category: crypto
+      effective_from: null
+      effective_to: null
+      formula: probability_price_curve
+      # Formula parameters must be verified against the source/version used by
+      # the dataset/run before being treated as historical ground truth.
+      rate: 0.07
+      rounding_decimals: 5
+      maker_rate: 0.0
+
+market_order:
+  walk_visible_book: true
+  allow_infinite_depth: false
+
+passive:
+  touch_is_fill: false
+  fill_model: traded_volume_queue
+  pessimistic_queue_if_unknown: true
+
+twap:
+  slices: 5
+
+impact:
+  self_impact_model: none
+  require_size_cap_when_none: true

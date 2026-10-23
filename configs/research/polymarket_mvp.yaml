@@ -1,0 +1,17 @@
+
+name: polymarket_mvp
+
+dataset_config: configs/datasets/polymarket_btc_l2.yaml
+feature_config: configs/features/microstructure_v1.yaml
+label_config: configs/labels/short_horizon_v1.yaml
+model_config: configs/models/baselines_v1.yaml
+execution_config: configs/execution/execution_v1.yaml
+
+split:
+  type: chronological_market_lifecycle
+  purge_overlap: true
+  embargo_ms: 1000
+
+research:
+  primary_horizon: 5s
+  final_test_locked: true

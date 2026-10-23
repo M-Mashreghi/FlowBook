@@ -1,0 +1,16 @@
+
+name: execution_backtest
+
+execution_config: configs/execution/execution_v1.yaml
+
+benchmarks:
+  - market_now
+  - twap
+  - passive
+  - adaptive
+
+report:
+  gross_and_net: true
+  fill_sensitivity: true
+  latency_sensitivity: true
+  fee_sensitivity: true
