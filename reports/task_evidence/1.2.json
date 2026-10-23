@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "command": "python -m pytest tests/unit/test_git_preflight.py",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": ".......                                                                  [100%]\n7 passed in 1.86s\n"
+    },
+    {
+      "command": "python scripts/git_preflight.py commit",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "Branch:   main\nOrigin:   /mnt/user-data/uploads/FlowBook/.git/fb.bundle\nUpstream: origin/main\nAhead/behind: 1/0\n[OK] safe to commit\n"
+    },
+    {
+      "command": "python scripts/quality_gate.py --mode repo --strict-tools",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\n== project structure ==\n$ /home/claude/venv/bin/python scripts/validate_project.py\nFlowBook validation passed: 104 tasks, acyclic graph, tracks valid, dependency view/ledger/progress synchronized, Claude workflow valid.\n[PASS] project structure\n\n== compile ==\n$ /home/claude/venv/bin/python -m compileall -q src scripts\n[PASS] compile\n\n== ruff lint ==\n$ /home/claude/venv/bin/python -m ruff check .\nAll checks passed!\n[PASS] ruff lint\n\n== ruff format ==\n$ /home/claude/venv/bin/python -m ruff format --check .\n87 files already formatted\n[PASS] ruff format\n\n== mypy ==\n$ /home/claude/venv/bin/python -m mypy src scripts\nSuccess: no issues found in 12 source files\n[PASS] mypy\n\n== pytest ==\n$ /home/claude/venv/bin/python -m pytest\n................                                                         [100%]\n16 passed in 1.83s\n[PASS] pytest\n[PASS] git diff --check\n"
+    }
+  ],
+  "commit": "self",
+  "known_limitations": [
+    "Existing origin on the owner's machine is https://github.com/M-Mashreghi/FlowBook.git (inspected, not changed)",
+    "Push and remote verification not performed by Claude; the owner pushes and can then run 'python scripts/git_preflight.py verify'"
+  ],
+  "outputs": [
+    "scripts/git_preflight.py",
+    "tests/unit/test_git_preflight.py",
+    "docs/GIT_WORKFLOW.md"
+  ],
+  "recorded_at": "2026-10-23T10:08:30.652028+00:00",
+  "reviews": [
+    "test-strategist (inline): temp-repo tests cover no-origin, ahead, behind, dirty, detached HEAD, verify before/after push and an unknown stage"
+  ],
+  "schema_version": 2,
+  "task_id": "1.2",
+  "title": "GitHub Remote & Per-Task Workflow Baseline",
+  "track": "Core MVP"
+}

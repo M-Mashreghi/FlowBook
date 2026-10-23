@@ -72,7 +72,7 @@ execution realism, reproducibility, and strict task scope.
 ---
 ### Task 1.2: GitHub Remote & Per-Task Workflow Baseline
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x] Completed` Not Started  
 **Depends on:** `1.1`  
 **Track:** `Core MVP`  
 
@@ -4808,7 +4808,7 @@ execution realism, reproducibility, and strict task scope.
 
 | Phase | Tasks | Completed |
 |---|---:|---:|
-| 1 — Foundation, Data Contracts & Research Protocol | 13 | 1 |
+| 1 — Foundation, Data Contracts & Research Protocol | 13 | 2 |
 | 2 — Dataset Adapters, Book Reconstruction & Data Quality | 13 | 0 |
 | 3 — Microstructure Features, Labels & Leakage-Safe Splits | 14 | 0 |
 | 4 — Forecast Models, Calibration & Liquidity State | 13 | 0 |
@@ -4816,4 +4816,4 @@ execution realism, reproducibility, and strict task scope.
 | 6 — Replay Backtesting, PnL & Execution Benchmarks | 13 | 0 |
 | 7 — Robustness, Statistics & Reproducible Research | 12 | 0 |
 | 8 — Dashboard, CLI, CI/CD & Portfolio Release | 13 | 0 |
-| **Total** | **104** | **1** |
+| **Total** | **104** | **2** |
